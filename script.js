@@ -1,194 +1,137 @@
 
-let choice = prompt(
-    "Welcome to MathSpark!\n\n" +
-    "1. Forward Counting\n" +
-    "2. Backward Counting\n" +
-    "3. Even Numbers\n" +
-    "4. Odd Numbers\n" +
-    "5. Multiplication Table"
+var activity = prompt(
+    "Choose your Math Magic activity:\n" +
+    "1) Forward Counting\n" +
+    "2) Backward Counting\n" +
+    "3) Multiplication Table\n" +
+    "4) Even Numbers\n" +
+    "5) Odd Numbers"
 );
 
-let start = Number(prompt("Where to start?"));
-let end = Number(prompt("Where to end?"));
+if (activity !== null) {
 
-let result = "";
-let heading = "";
-let description = "";
+    var start = prompt("Enter Starting Number:");
 
-choice = (choice || "").trim().toLowerCase();
+    if (start !== null) {
 
-function showResult() {
-    document.write(`
-        <div class="symbols">
-            <span class="icon tl">+ ✦ <br> ○ ÷</span>
-            <span class="icon tr">○ ✦</span>
-            <span class="icon bl">✦ ○</span>
-            <span class="icon br">× ÷ <br> - +</span>
-        </div>
+        var end = prompt("Enter Ending Number:");
 
-        <div class="content">
-            <h1>MathSpark ✨</h1>
-            <p>Make Mathematics Fun and Easy!</p>
-        </div>
+        if (end !== null) {
 
-        <div class="card">
-            <div class="card-text">${heading}</div>
-            <div class="card-num">${description}</div>
-            <div class="numbers-list">${result}</div>
-            <div class="card-footer">
-                Keep Learning and Enjoy Mathematics!
-            </div>
-        </div>
+            var first = Number(start);
+            var last = Number(end);
 
-        <div class="btn">
-            <button class="try" onclick="location.reload()">
-                🔄 Try Again
-            </button>
-        </div>
-    `);
-}
+            var result = [];
+            var title = "";
 
-function showError() {
-    document.write(`
-        <div class="content">
-            <h1>MathSpark ✨</h1>
-            <p>Make Mathematics Fun and Easy!</p>
-        </div>
+            if (
+                start.trim() === "" ||
+                end.trim() === "" ||
+                !["1", "2", "3", "4", "5"].includes(activity) ||
+                !Number.isInteger(first) ||
+                !Number.isInteger(last) ||
+                first < 0 ||
+                last < 0 ||
+                first > 1000 ||
+                last > 1000
+            ) {
 
-        <div class="card error-card">
-            <div class="error-emoji">😕</div>
-            <h2 class="error-title">Invalid Selection!</h2>
-            <div class="error-msg">
-                Please enter a valid option and correct numbers.
-            </div>
-            <div class="error-hint">
-                Choose a number between 1 and 5.
-            </div>
-        </div>
+                title = "⚠️ Invalid Range!";
+                result.push("Please refresh and try again.");
 
-        <div class="btn">
-            <button class="try" onclick="location.reload()">
-                🔄 Try Again
-            </button>
-        </div>
-    `);
-}
-
-if (
-    !Number.isSafeInteger(start) ||
-    !Number.isSafeInteger(end) ||
-    !choice
-) {
-    showError();
-}
-else {
-    switch (choice) {
-
-        case "1":
-        case "forward":
-        case "forward counting":
-
-            heading = "Forward Counting";
-            description = "Counting from " + start + " to " + end;
-
-            if (start > end) {
-                showError();
-                break;
             }
 
-            for (let i = start; i <= end; i++) {
-                result += `<span class="num">${i}</span>`;
-            }
+            else if (activity === "1") {
 
-            showResult();
-            break;
+                title = "Forward Counting";
 
-        case "2":
-        case "backward":
-        case "backward counting":
+                if (first <= last) {
 
-            heading = "Backward Counting";
-            description = "Counting from " + end + " to " + start;
+                    for (var i = first; i <= last; i++) {
+                        result.push(i);
+                    }
 
-            if (start > end) {
-                showError();
-                break;
-            }
-
-            for (let i = end; i >= start; i--) {
-                result += `<span class="num">${i}</span>`;
-            }
-
-            showResult();
-            break;
-
-        case "3":
-        case "even":
-        case "even numbers":
-
-            heading = "Even Numbers";
-            description = "Even numbers between " + start + " and " + end;
-
-            if (start > end) {
-                showError();
-                break;
-            }
-
-            for (let i = start; i <= end; i++) {
-                if (i % 2 === 0) {
-                    result += `<span class="num">${i}</span>`;
+                } else {
+                    result.push("Invalid Range! Please try again.");
                 }
+
             }
 
-            showResult();
-            break;
+            else if (activity === "2") {
 
-        case "4":
-        case "odd":
-        case "odd numbers":
+                title = "Backward Counting";
 
-            heading = "Odd Numbers";
-            description = "Odd numbers between " + start + " and " + end;
+                if (first >= last) {
 
-            if (start > end) {
-                showError();
-                break;
-            }
+                    for (var i = first; i >= last; i--) {
+                        result.push(i);
+                    }
 
-            for (let i = start; i <= end; i++) {
-                if (i % 2 !== 0) {
-                    result += `<span class="num">${i}</span>`;
+                } else {
+                    result.push("Invalid Range! Please try again.");
                 }
+
             }
 
-            showResult();
-            break;
+            else if (activity === "3") {
 
-        case "5":
-        case "table":
-        case "multiplication":
-        case "multiplication table":
+                title = "Multiplication Table";
 
-            heading = "Multiplication Table";
-            description = "Table of " + start;
+                for (var i = 1; i <= last; i++) {
+                    result.push(
+                        first + " × " + i + " = " + (first * i)
+                    );
+                }
 
-            if (end < 1 || end > 100) {
-                showError();
-                break;
             }
 
-            for (let i = 1; i <= end; i++) {
-                result += `
-                    <span class="num table-row">
-                        ${start} × ${i} = ${start * i}
-                    </span>
-                `;
+            else if (activity === "4") {
+
+                title = "Even Numbers";
+
+                if (first <= last) {
+
+                    for (var i = first; i <= last; i++) {
+
+                        if (i % 2 === 0) {
+                            result.push(i);
+                        }
+
+                    }
+
+                } else {
+                    result.push("Invalid Range! Please try again.");
+                }
+
             }
 
-            showResult();
-            break;
+            else if (activity === "5") {
 
-        default:
-            showError();
+                title = "Odd Numbers";
+
+                if (first <= last) {
+
+                    for (var i = first; i <= last; i++) {
+
+                        if (i % 2 !== 0) {
+                            result.push(i);
+                        }
+
+                    }
+
+                } else {
+                    result.push("Invalid Range! Please try again.");
+                }
+
+            }
+
+            document.getElementById("resultTitle").innerText = title;
+
+            document.getElementById("result").innerText =
+                result.join(" → ");
+
+        }
+
     }
+
 }
